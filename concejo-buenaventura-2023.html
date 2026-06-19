@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Concejo Distrital de Buenaventura 2024–2027 · Escrutinio final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f4f0e6;
+    --paper-2:#ece6d6;
+    --ink:#181613;
+    --ink-soft:#4a443b;
+    --line:#d8cfb8;
+    --line-strong:#bcb097;
+    --accent:#0e6b66;      /* Pacífico teal */
+    --accent-2:#c2452d;    /* coral */
+    --gold:#b8893b;
+    --ok:#0e6b66;
+    --no:#9a9282;
+
+    /* paleta de partidos / bancada */
+    --p-umira:#0e6b66;
+    --p-verde:#5a9e3a;
+    --p-conserv:#2f5fa8;
+    --p-mais:#b8333f;
+    --p-renac:#d98324;
+    --p-asi:#7a4ea3;
+    --p-aico:#b8893b;
+    --p-cradical:#9c1f2e;
+    --p-ada:#1f9aa8;
+    --p-marcha:#6b6356;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 12% -5%, rgba(14,107,102,.07), transparent 40%),
+      radial-gradient(circle at 92% 0%, rgba(194,69,45,.06), transparent 35%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Archivo",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  /* grain overlay */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 90px;}
+
+  /* ---------- Masthead ---------- */
+  header.masthead{padding:40px 0 22px;border-bottom:3px double var(--line-strong);}
+  .kicker{
+    font-family:"Archivo Narrow";text-transform:uppercase;letter-spacing:.32em;
+    font-size:12px;color:var(--accent-2);font-weight:700;display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+  }
+  .kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--accent-2);display:inline-block;}
+  h1{
+    font-family:"Fraunces";font-weight:900;font-optical-sizing:144;
+    font-size:clamp(38px,6.4vw,80px);line-height:.95;letter-spacing:-.02em;
+    margin:.18em 0 .12em;
+  }
+  h1 em{font-style:italic;font-weight:500;color:var(--accent);}
+  .dek{font-family:"Fraunces";font-style:italic;font-size:clamp(17px,2.2vw,23px);color:var(--ink-soft);max-width:60ch;font-weight:500;}
+  .byline{margin-top:14px;font-family:"Archivo Narrow";letter-spacing:.06em;text-transform:uppercase;font-size:12.5px;color:var(--ink-soft);}
+
+  /* ---------- Stat strip ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin:30px 0 8px;
+    background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  }
+  .stat{background:var(--paper-2);padding:16px 16px 14px;}
+  .stat .n{font-family:"Fraunces";font-weight:900;font-size:clamp(22px,3vw,33px);line-height:1;letter-spacing:-.01em;}
+  .stat .l{font-family:"Archivo Narrow";text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--ink-soft);margin-top:7px;}
+  .stat .s{font-size:11.5px;color:var(--accent);margin-top:3px;font-weight:600;}
+
+  section{margin-top:54px;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:24px;flex-wrap:wrap;}
+  .sec-head h2{font-family:"Fraunces";font-weight:900;font-size:clamp(23px,3.4vw,34px);margin:0;letter-spacing:-.01em;}
+  .sec-head .num{font-family:"Archivo Narrow";font-weight:700;color:var(--accent-2);font-size:14px;letter-spacing:.1em;}
+  .sec-head .note{font-size:13px;color:var(--ink-soft);margin-left:auto;max-width:42ch;}
+
+  /* ---------- Hemicycle ---------- */
+  .hemi-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;}
+  .hemi-svg{width:100%;height:auto;}
+  .hemi-center{font-family:"Fraunces";}
+  .hemi-center .big{font-size:64px;font-weight:900;line-height:.9;}
+  .hemi-center .lbl{font-family:"Archivo Narrow";text-transform:uppercase;letter-spacing:.18em;font-size:12px;fill:var(--ink-soft);}
+  .legend{display:flex;flex-direction:column;gap:2px;}
+  .legend button{
+    all:unset;cursor:pointer;display:grid;grid-template-columns:14px 1fr auto;gap:11px;align-items:center;
+    padding:9px 10px;border-radius:7px;transition:background .15s;border:1px solid transparent;
+  }
+  .legend button:hover{background:var(--paper-2);}
+  .legend button.active{background:var(--paper-2);border-color:var(--line-strong);}
+  .legend .sw{width:14px;height:14px;border-radius:4px;}
+  .legend .nm{font-weight:600;font-size:14px;}
+  .legend .nm small{display:block;font-weight:400;color:var(--ink-soft);font-size:11.5px;letter-spacing:.02em;}
+  .legend .ct{font-family:"Fraunces";font-weight:900;font-size:19px;}
+  .legend .ct span{font-size:11px;font-family:"Archivo Narrow";color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em;}
+
+  /* ---------- Bar chart votos por lista ---------- */
+  .bars{display:flex;flex-direction:column;gap:9px;}
+  .bar-row{display:grid;grid-template-columns:190px 1fr;gap:14px;align-items:center;}
+  .bar-row .pname{font-size:13px;text-align:right;font-weight:500;line-height:1.15;}
+  .bar-row .pname b{font-weight:700;}
+  .bar-track{position:relative;height:26px;background:var(--paper-2);border-radius:5px;overflow:hidden;}
+  .bar-fill{position:absolute;inset:0 auto 0 0;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:9px;color:#fff;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;transition:width 1.1s cubic-bezier(.2,.8,.2,1);white-space:nowrap;}
+  .bar-fill.thin{color:var(--ink);justify-content:flex-start;padding-left:8px;}
+  .bar-row.has-seat .pname b::after{content:"●";color:var(--accent-2);font-size:9px;vertical-align:middle;margin-left:6px;}
+  .bars-legend{font-size:12.5px;color:var(--ink-soft);margin-top:14px;display:flex;gap:18px;flex-wrap:wrap;}
+  .bars-legend i{color:var(--accent-2);font-style:normal;}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px;}
+  .search{position:relative;flex:1;min-width:220px;}
+  .search input{
+    width:100%;padding:11px 14px 11px 38px;border:1.5px solid var(--line-strong);background:var(--paper-2);
+    border-radius:9px;font-family:"Archivo";font-size:14px;color:var(--ink);
+  }
+  .search input:focus{outline:none;border-color:var(--accent);}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5;}
+  .toggle{display:flex;border:1.5px solid var(--line-strong);border-radius:9px;overflow:hidden;}
+  .toggle button{all:unset;cursor:pointer;padding:10px 16px;font-size:13px;font-weight:600;color:var(--ink-soft);transition:.15s;}
+  .toggle button.on{background:var(--ink);color:var(--paper);}
+  .clearf{all:unset;cursor:pointer;font-size:12.5px;color:var(--accent-2);font-weight:600;padding:8px 4px;display:none;}
+  .clearf.show{display:inline;}
+
+  /* ---------- Party group table ---------- */
+  .pgroup{margin-bottom:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper-2);}
+  .pgroup-head{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;padding:15px 18px;cursor:pointer;border-left:6px solid var(--clr);}
+  .pgroup-head:hover{background:#e6dfcd;}
+  .pgroup-head .ttl{font-family:"Fraunces";font-weight:900;font-size:19px;letter-spacing:-.01em;}
+  .pgroup-head .ttl small{display:block;font-family:"Archivo Narrow";font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:var(--ink-soft);margin-top:2px;}
+  .pgroup-head .seats{font-family:"Fraunces";font-weight:900;font-size:15px;background:var(--clr);color:#fff;padding:4px 11px;border-radius:30px;white-space:nowrap;}
+  .pgroup-head .votes{text-align:right;font-variant-numeric:tabular-nums;}
+  .pgroup-head .votes b{font-family:"Fraunces";font-size:18px;}
+  .pgroup-head .votes small{display:block;font-size:11px;color:var(--ink-soft);}
+  .pgroup-head .chev{transition:transform .25s;font-size:13px;color:var(--ink-soft);}
+  .pgroup.collapsed .chev{transform:rotate(-90deg);}
+  .pgroup.collapsed .candlist{display:none;}
+  .candlist{background:var(--paper);}
+  .crow{display:grid;grid-template-columns:30px 1fr auto 96px;gap:14px;align-items:center;padding:11px 18px;border-top:1px solid var(--line);font-size:14px;}
+  .crow .rank{font-family:"Archivo Narrow";color:var(--ink-soft);font-size:12px;text-align:center;font-variant-numeric:tabular-nums;}
+  .crow .cname{font-weight:500;}
+  .crow .cname .tag{font-family:"Archivo Narrow";font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);border:1px solid var(--line-strong);border-radius:4px;padding:1px 5px;margin-left:8px;vertical-align:middle;}
+  .crow .cvotes{font-variant-numeric:tabular-nums;font-weight:700;font-family:"Fraunces";}
+  .crow .cstate{justify-self:end;font-family:"Archivo Narrow";text-transform:uppercase;letter-spacing:.07em;font-size:11px;font-weight:700;padding:3px 9px;border-radius:30px;}
+  .crow .cstate.e{background:var(--ok);color:#fff;}
+  .crow .cstate.n{background:transparent;color:var(--no);border:1px solid var(--line-strong);}
+  .crow.is-electo{background:linear-gradient(90deg,rgba(14,107,102,.06),transparent 60%);}
+  .crow.hidden{display:none;}
+  .pgroup.no-match{display:none;}
+  .empty{padding:30px;text-align:center;color:var(--ink-soft);font-style:italic;display:none;}
+
+  /* ---------- Method / sources ---------- */
+  .method{margin-top:54px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:24px 26px;}
+  .method h3{font-family:"Fraunces";font-weight:900;font-size:19px;margin:0 0 12px;}
+  .method ul{margin:0;padding-left:18px;}
+  .method li{font-size:13.5px;color:var(--ink-soft);margin-bottom:8px;line-height:1.6;}
+  .method li b{color:var(--ink);}
+  .sources{margin-top:16px;font-size:12.5px;color:var(--ink-soft);}
+  .sources a{color:var(--accent);}
+  footer{margin-top:40px;text-align:center;font-family:"Archivo Narrow";text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--ink-soft);}
+
+  /* ---------- Reglas del reparto ---------- */
+  .formula-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px;}
+  .fcard{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--paper-2);position:relative;overflow:hidden;}
+  .fcard::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--accent);opacity:.06;}
+  .fcard .ico{font-family:"Archivo Narrow";text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--accent-2);font-weight:700;}
+  .fcard .val{font-family:"Fraunces";font-weight:900;font-size:38px;line-height:1;margin:8px 0 4px;letter-spacing:-.02em;}
+  .fcard .frm{font-family:"Archivo Narrow";font-size:12.5px;color:var(--accent);font-weight:600;}
+  .fcard .exp{font-size:13px;color:var(--ink-soft);margin-top:10px;line-height:1.5;}
+  .calc-tag{display:inline-block;font-family:"Archivo Narrow";text-transform:uppercase;letter-spacing:.1em;font-size:10px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:2px 7px;vertical-align:middle;margin-left:8px;}
+
+  .thviz{border:1px solid var(--line);border-radius:12px;background:var(--paper-2);padding:20px 22px;}
+  .thviz h4{font-family:"Fraunces";font-weight:900;font-size:16px;margin:0 0 16px;}
+  .throw{display:grid;grid-template-columns:175px 1fr;gap:12px;align-items:center;margin-bottom:7px;}
+  .throw .nm{font-size:12.5px;text-align:right;line-height:1.15;}
+  .thtrack{position:relative;height:22px;}
+  .thbar{position:absolute;left:0;top:0;bottom:0;border-radius:4px;transition:width 1s cubic-bezier(.2,.8,.2,1);}
+  .thtrack .lbl{position:absolute;left:calc(var(--w) + 6px);top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .thscale{position:relative;height:34px;margin-left:187px;border-top:1px solid var(--line-strong);}
+  .thmark{position:absolute;top:0;height:100%;border-left:2px dashed var(--c);}
+  .thmark span{position:absolute;top:3px;left:5px;font-family:"Archivo Narrow";font-size:10.5px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;}
+  .thlegend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--ink-soft);}
+  .thlegend i{width:12px;height:12px;border-radius:3px;display:inline-block;vertical-align:middle;margin-right:5px;}
+
+  /* ---------- KPIs inteligencia ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px;}
+  .kpi{border:1px solid var(--line);border-radius:12px;padding:18px;background:linear-gradient(160deg,var(--paper-2),var(--paper));}
+  .kpi .k{font-family:"Archivo Narrow";text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--ink-soft);}
+  .kpi .v{font-family:"Fraunces";font-weight:900;font-size:30px;line-height:1.05;margin:8px 0 2px;letter-spacing:-.01em;}
+  .kpi .d{font-size:12px;color:var(--accent);font-weight:600;}
+
+  /* ---------- Cantera de talento ---------- */
+  .talent-intro{font-size:14px;color:var(--ink-soft);max-width:74ch;margin:-6px 0 18px;line-height:1.6;}
+  .tsort{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft);}
+  .tsort button{all:unset;cursor:pointer;padding:7px 13px;border:1.5px solid var(--line-strong);border-radius:8px;font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+  .tsort button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .talent{border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .thead,.trow{display:grid;grid-template-columns:34px 1.6fr 1.2fr 92px 1fr 130px;gap:12px;align-items:center;padding:11px 16px;}
+  .thead{background:var(--ink);color:var(--paper);font-family:"Archivo Narrow";text-transform:uppercase;letter-spacing:.08em;font-size:11px;}
+  .trow{border-top:1px solid var(--line);background:var(--paper-2);font-size:13.5px;}
+  .trow:nth-child(even){background:var(--paper);}
+  .trow .rk{font-family:"Fraunces";font-weight:900;font-size:16px;color:var(--accent-2);text-align:center;}
+  .trow .tn{font-weight:600;}
+  .trow .tp{font-size:12px;color:var(--ink-soft);display:flex;align-items:center;gap:7px;}
+  .trow .tp .sw{width:9px;height:9px;border-radius:50%;flex:none;}
+  .trow .tv{font-family:"Fraunces";font-weight:900;font-variant-numeric:tabular-nums;}
+  .trac{position:relative;height:8px;background:var(--line);border-radius:5px;overflow:hidden;}
+  .trac>span{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:5px;}
+  .beat{font-family:"Archivo Narrow";font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:30px;white-space:nowrap;justify-self:start;}
+  .beat.hot{background:var(--accent-2);color:#fff;}
+  .beat.warm{background:rgba(184,137,59,.18);color:var(--gold);border:1px solid var(--gold);}
+  .beat.cool{color:var(--ink-soft);}
+
+  /* ---------- Doble análisis (costo + arrastre) ---------- */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px;}
+  .panel h4{font-family:"Fraunces";font-weight:900;font-size:18px;margin:0 0 4px;}
+  .panel .sub{font-size:12.5px;color:var(--ink-soft);margin-bottom:16px;}
+  .crow2{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;margin-bottom:9px;font-size:12.5px;}
+  .crow2 .nm{text-align:right;line-height:1.1;}
+  .ctrack{height:18px;background:var(--paper-2);border-radius:4px;position:relative;overflow:hidden;}
+  .cfill{position:absolute;inset:0 auto 0 0;border-radius:4px;transition:width 1s ease;}
+  .crow2 .vv{font-family:"Fraunces";font-weight:800;font-variant-numeric:tabular-nums;text-align:right;}
+  .arr-row{margin-bottom:11px;}
+  .arr-row .top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;}
+  .arr-row .top b{font-weight:600;}
+  .arr-bar{height:16px;border-radius:4px;display:flex;overflow:hidden;background:var(--paper-2);}
+  .arr-bar .pref{background:var(--accent);}
+  .arr-bar .lst{background:var(--gold);opacity:.7;}
+  .arr-legend{font-size:11.5px;color:var(--ink-soft);margin-top:6px;}
+  .arr-legend i{width:10px;height:10px;border-radius:2px;display:inline-block;margin:0 4px 0 10px;vertical-align:middle;}
+
+  @media(max-width:860px){
+    .formula-cards{grid-template-columns:1fr;}
+    .kpis{grid-template-columns:repeat(2,1fr);}
+    .thead{display:none;}
+    .trow{grid-template-columns:30px 1fr auto;row-gap:6px;}
+    .trow .tp{grid-column:2/4;}
+    .trow .trac{grid-column:1/4;}
+    .trow .beat{grid-column:1/4;}
+    .duo{grid-template-columns:1fr;}
+    .throw{grid-template-columns:100px 1fr;}
+    .thscale{margin-left:112px;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .hemi-grid{grid-template-columns:1fr;}
+    .bar-row{grid-template-columns:120px 1fr;}
+    .bar-row .pname{font-size:11.5px;}
+    .pgroup-head{grid-template-columns:auto 1fr auto;}
+    .pgroup-head .votes{display:none;}
+    .crow{grid-template-columns:24px 1fr auto;}
+    .crow .cstate{grid-column:2 / 4;justify-self:start;margin-top:-4px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">
+      <span>Escrutinio final · Registraduría Nacional del Estado Civil</span>
+      <span class="dot"></span><span>Elecciones territoriales · 29 oct 2023</span>
+    </div>
+    <h1>Concejo Distrital de <em>Buenaventura</em></h1>
+    <p class="dek">Composición de la bancada distrital para el período 2024–2027 tras el escrutinio final. 19 curules · 21 listas en contienda · un puerto que reparte su poder entre once colectividades.</p>
+    <div class="byline">Valle del Cauca · Distrito Especial · Dashboard comparativo de resultados</div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <!-- ============ HEMICICLO ============ -->
+  <section id="bancada">
+    <div class="sec-head">
+      <span class="num">01</span>
+      <h2>La bancada electa</h2>
+      <span class="note">Clic en una colectividad para filtrar la tabla de candidatos más abajo.</span>
+    </div>
+    <div class="hemi-grid">
+      <div><svg class="hemi-svg" id="hemi" viewBox="0 0 600 340" role="img" aria-label="Hemiciclo de 19 curules"></svg></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <!-- ============ VOTOS POR LISTA ============ -->
+  <section id="votos">
+    <div class="sec-head">
+      <span class="num">02</span>
+      <h2>Votos por lista</h2>
+      <span class="note">100.520 votos válidos. ● marca las listas que obtuvieron curul.</span>
+    </div>
+    <div class="bars" id="bars"></div>
+    <div class="bars-legend">
+      <span><i>●</i> Obtuvo al menos una curul</span>
+      <span>Umbral / cifra repartidora definida sobre 18 curules de asignación + 1 de oposición</span>
+    </div>
+  </section>
+
+  <!-- ============ TABLA DE CANDIDATOS ============ -->
+  <section id="tabla">
+    <div class="sec-head">
+      <span class="num">03</span>
+      <h2>Candidatos por partido</h2>
+      <span class="note">Las 21 listas, incluidas las que <b>no obtuvieron curul</b>. Estado <b>electo / no electo</b> según la asignación oficial.</span>
+    </div>
+    <div class="toolbar">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="text" placeholder="Buscar candidato o partido…" />
+      </div>
+      <div class="toggle" id="modeToggle">
+        <button data-mode="electos" class="on">Solo electos (19)</button>
+        <button data-mode="todos">Todos los candidatos</button>
+      </div>
+      <button class="clearf" id="clearf">✕ Quitar filtro de partido</button>
+    </div>
+    <div id="groups"></div>
+    <div class="empty" id="empty">Sin resultados para esa búsqueda.</div>
+  </section>
+
+  <!-- ============ REGLAS DEL REPARTO ============ -->
+  <section id="reparto">
+    <div class="sec-head">
+      <span class="num">04</span>
+      <h2>Umbral y cifra repartidora</h2>
+      <span class="note">Cómo se transformaron los votos en 18 curules (la 19ª es de oposición).</span>
+    </div>
+    <div class="formula-cards" id="formulaCards"></div>
+    <div class="thviz" id="thviz"></div>
+  </section>
+
+  <!-- ============ INTELIGENCIA PARA EL PARTIDO ============ -->
+  <section id="inteligencia">
+    <div class="sec-head">
+      <span class="num">05</span>
+      <h2>Inteligencia electoral</h2>
+      <span class="note">Análisis para identificar candidatos con potencial y electorado disponible.</span>
+    </div>
+    <div class="kpis" id="kpis"></div>
+
+    <h3 style="font-family:'Fraunces';font-weight:900;font-size:22px;margin:34px 0 6px;">Cantera de talento — los mejores no electos</h3>
+    <p class="talent-intro">Candidatos que <b>no obtuvieron curul</b> pese a una votación personal alta: el objetivo natural de scouting. La <b>tracción</b> compara su votación con la mayor votación personal del distrito (Francisco Paredes, 3.118). El sello “Superó a N electos” cuenta a cuántos de los 18 concejales electos (con voto preferente) le ganaron en votos individuales: señal de que fue el sistema de reparto, no el respaldo ciudadano, lo que los dejó fuera.</p>
+    <div class="tsort">
+      <span>Ordenar:</span>
+      <button data-sort="votos" class="on">Votación personal</button>
+      <button data-sort="trac">Tracción</button>
+      <button data-sort="beat">Electos superados</button>
+      <span style="margin-left:auto;font-size:12px;">Mostrando los <b id="topN">15</b> primeros · <button id="moreBtn" style="all:unset;cursor:pointer;color:var(--accent);font-weight:700;">ver más</button></span>
+    </div>
+    <div class="talent">
+      <div class="thead">
+        <div>#</div><div>Candidato</div><div>Partido</div><div>Votos</div><div>Tracción personal</div><div>Contexto</div>
+      </div>
+      <div id="talentRows"></div>
+    </div>
+
+    <div class="duo">
+      <div class="panel">
+        <h4>Costo de cada curul</h4>
+        <p class="sub">Votos de lista por curul obtenida. Más alto = electorado concentrado/“caro”; más bajo = reparto eficiente.</p>
+        <div id="costo"></div>
+      </div>
+      <div class="panel">
+        <h4>Voto preferente vs. arrastre de lista</h4>
+        <p class="sub">Qué parte de la votación vino del nombre de los candidatos y qué parte de la marca del partido (“solo por la lista”).</p>
+        <div id="arrastre"></div>
+        <div class="arr-legend"><i style="background:var(--accent)"></i>Voto preferente (candidatos) <i style="background:var(--gold);opacity:.7"></i>Solo por la lista</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ METODOLOGÍA ============ -->
+  <div class="method">
+    <h3>Notas metodológicas</h3>
+    <ul>
+      <li><b>19 curules.</b> 18 se asignaron por cifra repartidora entre las listas; la curul 19 corresponde a <b>Libia Mosquera Viveros</b>, segunda votación a la Alcaldía, en aplicación del <b>Estatuto de la Oposición</b> (Ley 1909 de 2018) y el art. 112 de la Constitución. Su curul no proviene del conteo de la lista al Concejo.</li>
+      <li><b>Coaliciones.</b> «Partido de la U – MIRA», «La Fuerza de la Paz – ADA» y «Demócrata – Cambio Radical» concurrieron en listas de coalición; la curul se rotula con el partido al que pertenece el concejal electo (MIRA, ADA y Cambio Radical respectivamente).</li>
+      <li><b>Estado electo / no electo.</b> En listas con voto preferente las curules se adjudican por orden de votación individual dentro del cupo que cada lista alcanza; ajustes de cuota de género y la recomposición tras la curul de oposición explican que el quinto cupo de la U–MIRA se haya definido a favor de Eliza Nora Gamboa.</li>
+      <li><b>Umbral, cociente y cifra repartidora.</b> No se publican como dato suelto: aquí están <b>calculados</b> a partir de los votos por lista del escrutinio. La validación es que aplicar el método D'Hondt sobre estos votos <b>reproduce exactamente</b> la distribución oficial de las 18 curules de reparto. Cociente = válidos ÷ 18; umbral = 50% del cociente; cifra repartidora = menor cociente con curul. Las cifras certificadas pueden variar levemente; la última curul (Verde sobre Liberal) se definió por un margen de decenas de votos.</li>
+      <li><b>Índices de potencial.</b> «Tracción personal» y «electos superados» se calculan solo con la votación preferente disponible; no incorporan edad, género, trayectoria ni territorio, que conviene cruzar en una segunda fase de scouting.</li>
+      <li><b>Cobertura del escrutinio:</b> 704 de 721 mesas (97,64%). Las cifras corresponden al boletín de resultados consolidados.</li>
+    </ul>
+    <div class="sources">
+      Fuentes: <a href="https://www.concejobuenaventura.gov.co/categorias/concejales" target="_blank" rel="noopener">Concejo Distrital de Buenaventura</a> (composición oficial) ·
+      <a href="https://www.larepublica.co/elecciones-territoriales-2023/resultados-concejo/valle-del-cauca/buenaventura" target="_blank" rel="noopener">La República / Registraduría</a> (votos por candidato y lista) ·
+      <a href="https://www.colombia.com/elecciones/2023/resultados/concejo-municipal.aspx?C=CO&D=31&M=19" target="_blank" rel="noopener">Colombia.com</a> (consolidado).
+    </div>
+  </div>
+
+  <footer>Dashboard comparativo · Concejo de Buenaventura 2024–2027 · Datos del escrutinio final, Registraduría Nacional del Estado Civil</footer>
+</div>
+
+<script>
+/* ============================================================
+   DATOS — Concejo de Buenaventura 2023 (período 2024–2027)
+   Votos por candidato: La República / Registraduría
+   Composición de curules: Concejo Distrital de Buenaventura
+   ============================================================ */
+
+const META = {
+  censo: 233798, votantes: 113584, validos: 100520, curules: 19,
+  listas: 21, partidosConCurul: 11, mesas: "97,64%"
+};
+
+// Partidos con curul (orden del hemiciclo, izq→der), con su color y candidatos.
+// electo:true -> según asignación oficial. Lista por votación descendente.
+const PARTIES = [
+  {
+    id:"umira", nombre:"Partido de la U – MIRA", sub:"Coalición · 5 curules",
+    color:"var(--p-umira)", curules:5, votosLista:20288,
+    cands:[
+      {n:"Marbin Obregón Segura", v:2559, e:true, tag:"MIRA"},
+      {n:"Alexander Delgado Aragón", v:2260, e:true, tag:"La U"},
+      {n:"Jairo Ibáñez Ramírez", v:1808, e:true, tag:"La U"},
+      {n:"Ricardo Alexander Bonilla Sinisterra", v:1777, e:true, tag:"La U"},
+      {n:"Darling Santiago Torres Castro", v:1749, e:false},
+      {n:"Eliza Nora Gamboa Rentería", v:1608, e:true, tag:"La U"},
+      {n:"Eddy Hardany Cedeño Velasco", v:1552, e:false},
+      {n:"Edwin Alberto Vega Valencia", v:1005, e:false},
+      {n:"Edwin Alberto Mosquera Viveros", v:928, e:false},
+      {n:"Yuvits Michel Advíncula González", v:782, e:false},
+      {n:"Ovidio Ocoró Orobio", v:651, e:false},
+      {n:"Jerson Favián Isaza Hurtado", v:539, e:false},
+      {n:"Winny Hirleza Ramírez Sánchez", v:443, e:false},
+      {n:"Leonidas Martínez Hurtado", v:355, e:false},
+      {n:"Angélica Ibargüen Quintero", v:344, e:false},
+      {n:"Kelly Yurany Angulo Bonilla", v:281, e:false},
+      {n:"Andrea Ximena Segura Tovar", v:267, e:false},
+      {n:"Alba Valencia Mosquera", v:168, e:false},
+      {n:"María Alicia Riascos Riascos", v:140, e:false}
+    ]
+  },
+  {
+    id:"verde", nombre:"Alianza Verde", sub:"3 curules",
+    color:"var(--p-verde)", curules:3, votosLista:10288,
+    cands:[
+      {n:"Edward Jiménez Vargas", v:1458, e:true},
+      {n:"Magdeleine Celorio Panameño", v:1401, e:true},
+      {n:"Peter Janns Cundumí Olmedo", v:1161, e:true},
+      {n:"Yucei Valencia Segura", v:912, e:false},
+      {n:"Dagoberto Cuero Hurtado", v:842, e:false},
+      {n:"José Omar Guevara Gutiérrez", v:791, e:false},
+      {n:"Omar Arboleda Ordóñez", v:791, e:false},
+      {n:"Diego Alexander Velasco Ortiz", v:778, e:false},
+      {n:"John Jairo Mina Ortiz", v:593, e:false},
+      {n:"Juan Carlos Estupiñán Jaramillo", v:523, e:false},
+      {n:"Jhon Edier Lerma Riascos", v:490, e:false},
+      {n:"Henry Ramírez Jiménez", v:318, e:false},
+      {n:"Robinson Sinisterra Castro", v:307, e:false},
+      {n:"Carlos Andrés Moreno Campaz", v:254, e:false},
+      {n:"María Fernanda Paredes Cortés", v:210, e:false},
+      {n:"Gloria Elena Arboleda Angulo", v:189, e:false},
+      {n:"Luis Alfredo Vivas Jaramillo", v:164, e:false},
+      {n:"Dominga Rentería Caicedo", v:66, e:false},
+      {n:"Liliana Bravo Caicedo", v:58, e:false}
+    ]
+  },
+  {
+    id:"conserv", nombre:"Partido Conservador", sub:"2 curules",
+    color:"var(--p-conserv)", curules:2, votosLista:9118,
+    cands:[
+      {n:"Timoteo Ruiz Manyoma", v:3033, e:true},
+      {n:"Thompson Paskinelly Cárdenas Polanco", v:1753, e:true},
+      {n:"Hans Jaramillo Valencia", v:1032, e:false},
+      {n:"Julio César Sánchez Cardona", v:768, e:false},
+      {n:"María Yovana Rodríguez García", v:697, e:false},
+      {n:"Jairo Ospina Reyes", v:478, e:false},
+      {n:"Germán Zamora", v:165, e:false},
+      {n:"Ana Pretel", v:113, e:false},
+      {n:"Cindy Marcela Cetre Vivas", v:53, e:false},
+      {n:"Jhon Jady Hurtado Arrechea", v:50, e:false},
+      {n:"Zuley Grueso Quiñones", v:43, e:false}
+    ]
+  },
+  {
+    id:"mais", nombre:"MAIS", sub:"Mov. Alternativo Indígena y Social · 2 curules",
+    color:"var(--p-mais)", curules:2, votosLista:8392,
+    cands:[
+      {n:"Luis Enrique Prado", v:988, e:true},
+      {n:"José Israel Casquete Campaz", v:984, e:true},
+      {n:"Lucila Martínez Montaño", v:942, e:false},
+      {n:"Enelio Opúa Burgara", v:737, e:false},
+      {n:"Rodrigo Mena Viveros", v:642, e:false},
+      {n:"Reinaldo Ibito Ipia", v:616, e:false},
+      {n:"Raquel Sofía Córdoba Bermúdez", v:404, e:false},
+      {n:"Gustavo Chamapuro Negria", v:403, e:false},
+      {n:"Suly Johana Torres Murillo", v:332, e:false},
+      {n:"Mónica Leonor Mosquera Garcés", v:300, e:false},
+      {n:"Wilmer Valencia García", v:297, e:false},
+      {n:"Lorena Vanegas Riascos", v:264, e:false},
+      {n:"José Guillermo Angulo Vergara", v:257, e:false},
+      {n:"Luz Edith Tobar Restrepo", v:195, e:false},
+      {n:"Manuel Antonio Mosquera Ocoró", v:81, e:false},
+      {n:"Germán Andrés Díaz Copete", v:75, e:false}
+    ]
+  },
+  {
+    id:"renac", nombre:"Colombia Renaciente", sub:"2 curules",
+    color:"var(--p-renac)", curules:2, votosLista:8614,
+    cands:[
+      {n:"Leidy Marloby Pino Rojas", v:1166, e:true},
+      {n:"Danner Murillo Mondragón", v:896, e:true},
+      {n:"Robinson Rentería Hinestroza", v:876, e:false},
+      {n:"Jorge Alonso Moreno Mosquera", v:801, e:false},
+      {n:"Miguel Ángel Figueroa Sinisterra", v:788, e:false},
+      {n:"Sonia Libia Moreno Aguirre", v:681, e:false},
+      {n:"Edwin Arvey Zamora Mosquera", v:627, e:false},
+      {n:"Derwin Rosero Valencia", v:613, e:false},
+      {n:"Juan Pablo Angulo Angulo", v:505, e:false},
+      {n:"Brayan Steven Muriel Díaz", v:348, e:false},
+      {n:"Guillermo Valencia Cuero", v:182, e:false},
+      {n:"Flor María Angulo Riascos", v:100, e:false},
+      {n:"Eblin Maidoli Montenegro Torres", v:53, e:false},
+      {n:"Yuli Lorena Granja Vivas", v:42, e:false},
+      {n:"Erickson Saa Asprilla", v:36, e:false},
+      {n:"Gerson Perea Castillo", v:36, e:false}
+    ]
+  },
+  {
+    id:"asi", nombre:"Alianza Social Independiente", sub:"ASI · 1 curul",
+    color:"var(--p-asi)", curules:1, votosLista:4770,
+    cands:[
+      {n:"Francisco Javier Paredes Torres", v:3118, e:true},
+      {n:"Anselmo Caicedo", v:618, e:false},
+      {n:"Álvaro Antonio Bonilla Rodríguez", v:140, e:false},
+      {n:"Martha Luz Bonilla Solís", v:91, e:false},
+      {n:"Lizeth Johanna Gómez Moreno", v:56, e:false},
+      {n:"María Camila Pisco Gómez", v:55, e:false},
+      {n:"Ruby Andrea Riascos Ceballos", v:49, e:false},
+      {n:"Pierre Andrés Astorquiza Cabrera", v:44, e:false},
+      {n:"Ángela Melisa Hernández Riascos", v:24, e:false}
+    ]
+  },
+  {
+    id:"aico", nombre:"AICO", sub:"Autoridades Indígenas de Colombia · 1 curul",
+    color:"var(--p-aico)", curules:1, votosLista:4265,
+    cands:[
+      {n:"Luis Henry Montaño", v:2262, e:true},
+      {n:"Vivian Marcela Arias Valencia", v:674, e:false},
+      {n:"Iván Darío Arboleda Bonilla", v:382, e:false},
+      {n:"Eduardo David Rivera Quiñones", v:128, e:false},
+      {n:"Víctor Manuel Murillo Achito", v:111, e:false},
+      {n:"Elizabeth Riascos Amú", v:81, e:false},
+      {n:"Enyi Yulissa Hurtado Hinojosa", v:64, e:false},
+      {n:"Cristian Alberto Mejía García", v:39, e:false}
+    ]
+  },
+  {
+    id:"cradical", nombre:"Cambio Radical", sub:"Coalición Demócrata – C. Radical · 1 curul",
+    color:"var(--p-cradical)", curules:1, votosLista:5430,
+    cands:[
+      {n:"José Luis Ocoró Caicedo", v:1788, e:true},
+      {n:"Julio César Ramírez Garcera", v:1729, e:false},
+      {n:"Rosa Amelia Escobar Anchico", v:388, e:false},
+      {n:"Juan Miguel Arias Cuero", v:220, e:false},
+      {n:"Remberto Quiñones Albán", v:203, e:false},
+      {n:"Nini Johanna Lara Torres", v:194, e:false},
+      {n:"Aída Marina Garcés Obando", v:153, e:false},
+      {n:"José Pablo Castillo Salazar", v:151, e:false},
+      {n:"Leila Inés Lozano Mosquera", v:73, e:false}
+    ]
+  },
+  {
+    id:"ada", nombre:"Partido ADA", sub:"Coalición La Fuerza de la Paz – ADA · 1 curul",
+    color:"var(--p-ada)", curules:1, votosLista:5432,
+    cands:[
+      {n:"Nilson García Valencia", v:1301, e:true},
+      {n:"Néstor Alfonso Castro Aramburo", v:820, e:false},
+      {n:"Luis Emmer Rodallega Hinestroza", v:641, e:false},
+      {n:"Teresa Castro Escalante", v:471, e:false},
+      {n:"Robinson Suárez Viáfara", v:424, e:false},
+      {n:"Jackson Alberto Rivas Peña", v:332, e:false},
+      {n:"Ricardo Grueso Jiménez", v:261, e:false},
+      {n:"Jhon Geiler Segura Angulo", v:241, e:false},
+      {n:"Roosvelt Delano Huffington Estupiñán", v:188, e:false},
+      {n:"Xiomara Zamora Garcés", v:116, e:false},
+      {n:"Maribel Canchimbo Banguera", v:104, e:false},
+      {n:"Jairo Antonio Posada Romero", v:37, e:false},
+      {n:"Ilaris Natalia Cuero Asprilla", v:30, e:false},
+      {n:"Julio César Caicedo Bellaisa", v:25, e:false},
+      {n:"Juan Carlos Ibargüen Murillo", v:22, e:false},
+      {n:"Keli Suleima Castillo Bonilla", v:20, e:false}
+    ]
+  },
+  {
+    id:"marcha", nombre:"En Marcha", sub:"Curul de oposición · 1 curul",
+    color:"var(--p-marcha)", curules:1, votosLista:1112,
+    cands:[
+      {n:"Libia Mosquera Viveros", v:null, e:true, tag:"Estatuto de Oposición"}
+    ]
+  },
+
+  /* ---- Listas que NO obtuvieron curul (curules:0) ---- */
+  {
+    id:"lib", nombre:"Partido Liberal", sub:"Lista sin curul", color:"var(--no)", curules:0, votosLista:3458,
+    cands:[
+      {n:"Wilmar Shamir Suárez Congo", v:1231, e:false},
+      {n:"Pedro Nel Palacios Ortiz", v:706, e:false},
+      {n:"Edgar Rivas Camacho", v:264, e:false},
+      {n:"Darwin Yesid Obregón Granja", v:117, e:false},
+      {n:"Elsa Cortés Alegría", v:116, e:false},
+      {n:"José de los Santos Benítez Casquete", v:113, e:false},
+      {n:"Emma Ruiz Ibargüen", v:104, e:false},
+      {n:"Jaime Cicerón Asprilla Lozano", v:101, e:false},
+      {n:"Martha Ballesteros Ballesteros", v:84, e:false},
+      {n:"Jhon Jairo Pety Congolino", v:79, e:false},
+      {n:"Yuli Liliana Zamora Ramos", v:57, e:false}
+    ]
+  },
+  {
+    id:"eco", nombre:"Partido Ecologista", sub:"Lista sin curul", color:"var(--no)", curules:0, votosLista:2665,
+    cands:[
+      {n:"Jesy Samir Vallecilla Riascos", v:999, e:false},
+      {n:"Kandy Johanna Ocoró Quiñones", v:460, e:false},
+      {n:"Andrés Ramos Valencia", v:335, e:false},
+      {n:"Cecil Cortés Quiñones", v:243, e:false},
+      {n:"Cristian Farid Rodríguez Cabezas", v:196, e:false},
+      {n:"Leonar David Angulo Lerma", v:95, e:false},
+      {n:"Julio César Zambrano Rojas", v:43, e:false},
+      {n:"Luz Marleni Quiñónez Vargas", v:31, e:false},
+      {n:"María Yolanda Suárez Hinestroza", v:21, e:false}
+    ]
+  },
+  {
+    id:"cd", nombre:"Centro Democrático", sub:"Lista sin curul", color:"var(--no)", curules:0, votosLista:2299,
+    cands:[
+      {n:"Rubén Darío Jiménez Torres", v:797, e:false},
+      {n:"Wilberto Salazar Rodríguez", v:391, e:false},
+      {n:"Edward Emil Ordóñez Peña", v:313, e:false},
+      {n:"José Lewis Velasco Valencia", v:205, e:false},
+      {n:"María Sacha Quesada Moreno", v:64, e:false},
+      {n:"Darling Briqued Carabalí Ortiz", v:40, e:false},
+      {n:"Jennifer Carolina Tobar Salas", v:34, e:false}
+    ]
+  },
+  {
+    id:"fc", nombre:"Fuerza Ciudadana", sub:"Lista sin curul", color:"var(--no)", curules:0, votosLista:1177,
+    cands:[
+      {n:"Hermógenes Micolta Gamboa", v:274, e:false},
+      {n:"Denis Daniel Mina Estupiñán", v:187, e:false},
+      {n:"Clarck José Valencia Valencia", v:147, e:false},
+      {n:"Helmer Panameño Sinisterra", v:84, e:false},
+      {n:"Jeymar David Hurtado Valencia", v:82, e:false},
+      {n:"Jhimy Andrés Toro Obando", v:76, e:false},
+      {n:"Liara Jesús Grueso Gómez", v:64, e:false},
+      {n:"Kelly Yolanda Jaramillo Rengifo", v:38, e:false},
+      {n:"Kelly Yesenia Solís Riascos", v:35, e:false}
+    ]
+  },
+  {
+    id:"sn", nombre:"Salvación Nacional", sub:"Lista sin curul", color:"var(--no)", curules:0, votosLista:1174,
+    cands:[
+      {n:"Ninfa Yudy Martínez Sánchez", v:254, e:false},
+      {n:"Diego Hernán Zuluaga Medina", v:182, e:false},
+      {n:"Rosa Ingrid Vanegas Lozano", v:169, e:false},
+      {n:"Víctor Manuel Peñaloza Ochoa", v:146, e:false},
+      {n:"Erminsul Montenegro", v:73, e:false},
+      {n:"Eligio Jaramillo Asprilla", v:64, e:false},
+      {n:"Frank Stiven Quiñones Riascos", v:58, e:false},
+      {n:"Elizabeth García Manzano", v:49, e:false},
+      {n:"Javier Ernesto Quiceno Correa", v:36, e:false}
+    ]
+  },
+  {
+    id:"ch", nombre:"Colombia Humana", sub:"Lista sin curul", color:"var(--no)", curules:0, votosLista:934,
+    cands:[
+      {n:"Pedro Ramírez Valencia", v:317, e:false},
+      {n:"Héctor Nazario Rentería", v:174, e:false},
+      {n:"Lisbeth Hayling Gómez Riascos", v:146, e:false}
+    ]
+  },
+  {
+    id:"pt", nombre:"Partido del Trabajo", sub:"Lista sin curul", color:"var(--no)", curules:0, votosLista:897,
+    cands:[
+      {n:"Luz Nancy Rentería Cuero", v:409, e:false},
+      {n:"Fredy Valencia Valencia", v:161, e:false},
+      {n:"Santiago Rentería Bonilla", v:52, e:false},
+      {n:"Claudia Inés Martínez Torres", v:36, e:false}
+    ]
+  },
+  {
+    id:"nl", nombre:"Nuevo Liberalismo", sub:"Lista sin curul", color:"var(--no)", curules:0, votosLista:524,
+    cands:[
+      {n:"Carlos David Estupiñán Hurtado", v:127, e:false},
+      {n:"Jhon Alexander Bonilla Lasso", v:69, e:false},
+      {n:"María del Carmen Grueso Hurtado", v:57, e:false},
+      {n:"Fanny Santacruz Torres", v:53, e:false},
+      {n:"Luis Enrique Caicedo Sánchez", v:44, e:false},
+      {n:"Mario Angulo Núñez", v:37, e:false},
+      {n:"Prudenciana Gamboa Ruiz", v:20, e:false}
+    ]
+  },
+  {
+    id:"vo", nombre:"Verde Oxígeno", sub:"Lista sin curul", color:"var(--no)", curules:0, votosLista:488,
+    cands:[
+      {n:"Ana Gloria Torres Riascos", v:141, e:false},
+      {n:"Yeison Fernando Morán Carabalí", v:106, e:false},
+      {n:"Hernán Zúñiga Esterilla", v:90, e:false},
+      {n:"María Etelbina Hurtado Cuero", v:39, e:false}
+    ]
+  },
+  {
+    id:"dc", nombre:"Dignidad & Compromiso", sub:"Lista sin curul", color:"var(--no)", curules:0, votosLista:425,
+    cands:[
+      {n:"Humberto Hurtado Pedroza", v:179, e:false},
+      {n:"Alis Ney Germán Cuéllar", v:86, e:false},
+      {n:"Nicolás Rodríguez Hoyos", v:38, e:false},
+      {n:"Narcilo Rosero Castillo", v:16, e:false},
+      {n:"Olga Lucía Valencia Tobar", v:15, e:false}
+    ]
+  },
+  {
+    id:"polo", nombre:"Polo Democrático", sub:"Lista sin curul", color:"var(--no)", curules:0, votosLista:314,
+    cands:[]
+  }
+];
+
+// Listas sin curul — derivadas de PARTIES (curules:0)
+const OTRAS_LISTAS = PARTIES.filter(p=>p.curules===0).map(p=>({nombre:p.nombre, v:p.votosLista}));
+
+// "Solo por la lista" (votos no preferentes) por partido — base del arrastre
+const SOLO_LISTA = {umira:2022, verde:1422, conserv:932, mais:874, renac:863, asi:575, aico:524, cradical:531, ada:449, marcha:1112,
+  lib:486, eco:242, cd:455, fc:190, sn:143, ch:297, pt:239, nl:117, vo:112, dc:91, polo:314};
+PARTIES.forEach(p => p.soloLista = SOLO_LISTA[p.id] || 0);
+
+/* Reglas del reparto — CALCULADAS a partir del escrutinio disponible (97,64% de mesas).
+   El D'Hondt sobre estos votos reproduce exactamente la distribución oficial de 18 curules. */
+const REPARTO = {
+  validos: 100520,        // votos válidos (incluye 5.019 en blanco)
+  curulesReparto: 18,     // 18 por cifra repartidora + 1 de oposición = 19
+  cociente: 5584,         // 100.520 / 18
+  umbral: 2792,           // 50% del cociente
+  cifra: 3460,            // valor de la última curul (reparto D'Hondt)
+  cifraRango: "3.430 – 3.460",
+  sinRepresentacion: 14355, // votos de listas que no obtuvieron curul
+  blanco: 5019
+};
+
+const fmt = n => n==null ? "—" : n.toLocaleString("es-CO");
+let activeParty = null;
+let mode = "electos";
+
+// Helpers de análisis
+const todosCandidatos = () => PARTIES.flatMap(p => p.cands.map(c => ({...c, partido:p.nombre, pid:p.id, color:p.color})));
+const electosConVoto = () => todosCandidatos().filter(c => c.e && c.v!=null).map(c=>c.v).sort((a,b)=>a-b);
+const TOP_VOTO = Math.max(...todosCandidatos().map(c=>c.v||0)); // 3.118 (Paredes)
+function superaElectos(v){ if(v==null) return 0; return electosConVoto().filter(ev => v > ev).length; }
+
+/* ---------- Stat strip ---------- */
+function renderStats(){
+  const items = [
+    {n:fmt(META.censo), l:"Potencial de votación", s:""},
+    {n:fmt(META.votantes), l:"Total votantes", s:"48,58% participación"},
+    {n:fmt(META.validos), l:"Votos válidos", s:META.mesas+" de mesas"},
+    {n:META.curules, l:"Curules en disputa", s:"Período 2024–2027"},
+    {n:META.partidosConCurul, l:"Partidos con curul", s:"de "+META.listas+" listas"}
+  ];
+  document.getElementById("stats").innerHTML = items.map(i=>`
+    <div class="stat"><div class="n">${i.n}</div><div class="l">${i.l}</div>${i.s?`<div class="s">${i.s}</div>`:""}</div>
+  `).join("");
+}
+
+/* ---------- Hemiciclo ---------- */
+function renderHemi(){
+  const seats = [];
+  PARTIES.forEach(p => { for(let i=0;i<p.curules;i++) seats.push(p); });
+  const N = seats.length, cx=300, cy=300, R=235, r=200, rr=165;
+  // tres arcos para 19 asientos: 7 + 6 + 6
+  const rows = [{count:7, rad:R},{count:6, rad:r},{count:6, rad:rr}];
+  let svg = "";
+  let idx = 0;
+  rows.forEach(row=>{
+    for(let i=0;i<row.count;i++){
+      const p = seats[idx];
+      const ang = Math.PI - (i+0.5)/row.count*Math.PI;
+      const x = cx + row.rad*Math.cos(ang);
+      const y = cy - row.rad*Math.sin(ang);
+      svg += `<circle class="seat" data-party="${p.id}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="${p.color}" stroke="var(--paper)" stroke-width="3" style="cursor:pointer;transition:.2s"><title>${p.nombre}</title></circle>`;
+      idx++;
+    }
+  });
+  svg += `<text class="lbl" x="${cx}" y="${cy-86}" text-anchor="middle">Curules</text>`;
+  svg += `<text class="big" x="${cx}" y="${cy-30}" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="72" fill="var(--ink)">19</text>`;
+  document.getElementById("hemi").innerHTML = svg;
+
+  document.querySelectorAll("#hemi .seat").forEach(c=>{
+    c.addEventListener("click",()=>setFilter(c.dataset.party));
+  });
+
+  // Legend
+  document.getElementById("legend").innerHTML = PARTIES.filter(p=>p.curules>0).map(p=>`
+    <button data-party="${p.id}">
+      <span class="sw" style="background:${p.color}"></span>
+      <span class="nm">${p.nombre}<small>${p.sub}</small></span>
+      <span class="ct">${p.curules}<span> ${p.curules===1?"curul":"curules"}</span></span>
+    </button>
+  `).join("");
+  document.querySelectorAll("#legend button").forEach(b=>{
+    b.addEventListener("click",()=>setFilter(b.dataset.party));
+  });
+}
+
+/* ---------- Barras votos por lista ---------- */
+function renderBars(){
+  const all = [
+    ...PARTIES.filter(p=>p.curules>0).map(p=>({nombre:p.nombre, v:p.votosLista, seat:true, color:p.color})),
+    ...OTRAS_LISTAS.map(o=>({nombre:o.nombre, v:o.v, seat:false, color:"var(--line-strong)"}))
+  ].sort((a,b)=>b.v-a.v);
+  const max = all[0].v;
+  document.getElementById("bars").innerHTML = all.map(d=>{
+    const pct = (d.v/max*100);
+    const thin = pct < 22;
+    return `<div class="bar-row ${d.seat?"has-seat":""}">
+      <div class="pname"><b>${d.nombre}</b></div>
+      <div class="bar-track">
+        <div class="bar-fill ${thin?"thin":""}" style="width:0;background:${d.color}" data-w="${pct}">${fmt(d.v)}</div>
+      </div>
+    </div>`;
+  }).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll("#bars .bar-fill").forEach(f=>{ f.style.width = f.dataset.w+"%"; });
+  }));
+}
+
+/* ---------- Tabla por partido ---------- */
+function renderGroups(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  let visibleCount = 0;
+  const html = PARTIES.filter(p=> !activeParty || p.id===activeParty).map(p=>{
+    let cands = p.cands.slice().sort((a,b)=>(b.v||0)-(a.v||0));
+    if(mode==="electos") cands = cands.filter(c=>c.e);
+    if(mode==="electos" && cands.length===0) return "";   // listas sin curul no aparecen en "solo electos"
+    const matchParty = p.nombre.toLowerCase().includes(q);
+    const rows = (cands.length ? cands.map((c,i)=>{
+      const show = !q || matchParty || c.n.toLowerCase().includes(q);
+      if(show) visibleCount++;
+      return `<div class="crow ${c.e?"is-electo":""} ${show?"":"hidden"}">
+        <div class="rank">${i+1}</div>
+        <div class="cname">${c.n}${c.tag?`<span class="tag">${c.tag}</span>`:""}</div>
+        <div class="cvotes">${fmt(c.v)}<span style="font-family:Archivo Narrow;font-weight:500;font-size:11px;color:var(--ink-soft)"> ${c.v==null?"":"votos"}</span></div>
+        <div class="cstate ${c.e?"e":"n"}">${c.e?"Electo":"No electo"}</div>
+      </div>`;
+    }).join("") : `<div class="crow" style="grid-template-columns:1fr"><div style="color:var(--ink-soft);font-style:italic">Sin votación preferente registrada — solo voto de lista (${fmt(p.votosLista)} votos).</div></div>`);
+    const anyVisible = !q || matchParty || cands.some(c=>c.n.toLowerCase().includes(q));
+    const collapsed = (mode==="todos" && !activeParty && !q) || (p.curules===0 && !activeParty && !q) ? "collapsed" : "";
+    return `<div class="pgroup ${collapsed} ${anyVisible?"":"no-match"}" style="--clr:${p.color}" data-party="${p.id}">
+      <div class="pgroup-head">
+        <span class="seats">${p.curules>0 ? p.curules+" "+(p.curules===1?"curul":"curules") : "Sin curul"}</span>
+        <div class="ttl">${p.nombre}<small>${p.sub}</small></div>
+        <div class="votes"><b>${fmt(p.votosLista)}</b><small>votos de lista</small></div>
+        <span class="chev">▼</span>
+      </div>
+      <div class="candlist">${rows}</div>
+    </div>`;
+  }).join("");
+  document.getElementById("groups").innerHTML = html;
+  document.getElementById("empty").style.display = (visibleCount===0) ? "block" : "none";
+
+  document.querySelectorAll(".pgroup-head").forEach(h=>{
+    h.addEventListener("click",()=> h.parentElement.classList.toggle("collapsed"));
+  });
+}
+
+/* ---------- Filtro / estado ---------- */
+function setFilter(pid){
+  activeParty = (activeParty===pid) ? null : pid;
+  document.querySelectorAll("#legend button").forEach(b=>b.classList.toggle("active", b.dataset.party===activeParty));
+  document.querySelectorAll("#hemi .seat").forEach(c=>{
+    const on = !activeParty || c.dataset.party===activeParty;
+    c.style.opacity = on ? "1" : "0.22";
+  });
+  document.getElementById("clearf").classList.toggle("show", !!activeParty);
+  renderGroups();
+  if(activeParty) document.getElementById("tabla").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+document.getElementById("clearf").addEventListener("click",()=>setFilter(activeParty));
+document.getElementById("q").addEventListener("input", renderGroups);
+document.querySelectorAll("#modeToggle button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    mode = b.dataset.mode;
+    document.querySelectorAll("#modeToggle button").forEach(x=>x.classList.toggle("on", x===b));
+    renderGroups();
+  });
+});
+
+/* ---------- 04 · Reglas del reparto ---------- */
+function renderFormulaCards(){
+  const cards = [
+    {ico:"Cociente electoral", val:fmt(REPARTO.cociente), frm:"votos válidos ÷ curules", exp:`100.520 votos válidos ÷ 18 curules de reparto. Es la primera referencia para repartir escaños.`},
+    {ico:"Umbral", val:fmt(REPARTO.umbral), frm:"50% del cociente", exp:`Mínimo de votos para entrar al reparto. 10 de las 21 listas lo superaron; las demás quedaron fuera.`},
+    {ico:"Cifra repartidora", val:"≈ "+fmt(REPARTO.cifra), frm:"método D'Hondt (rango "+REPARTO.cifraRango+")", exp:`Valor de la última curul adjudicada. La 18ª se definió por un margen mínimo a favor de Alianza Verde sobre el Partido Liberal.`}
+  ];
+  document.getElementById("formulaCards").innerHTML = cards.map(c=>`
+    <div class="fcard">
+      <div class="ico">${c.ico}<span class="calc-tag">calculado</span></div>
+      <div class="val">${c.val}</div>
+      <div class="frm">${c.frm}</div>
+      <div class="exp">${c.exp}</div>
+    </div>`).join("");
+}
+
+function renderThviz(){
+  const lists = [
+    ...PARTIES.filter(p=>p.curules>0 && p.id!=="marcha").map(p=>({nombre:p.nombre, v:p.votosLista, status:"seat", color:p.color})),
+    ...OTRAS_LISTAS.map(o=>({nombre:o.nombre, v:o.v, status:(o.v>=REPARTO.umbral?"umbral":"out"), color:o.v>=REPARTO.umbral?"var(--gold)":"var(--no)"}))
+  ].sort((a,b)=>b.v-a.v);
+  const max = lists[0].v;
+  const uPct = REPARTO.umbral/max*100, cPct = REPARTO.cifra/max*100;
+  let html = `<h4>Cada lista frente al umbral y la cifra repartidora</h4>`;
+  html += lists.map(l=>`
+    <div class="throw">
+      <div class="nm">${l.nombre}</div>
+      <div class="thtrack" style="--w:${(l.v/max*100).toFixed(1)}%">
+        <div class="thbar" style="width:0;background:${l.color}" data-w="${(l.v/max*100).toFixed(1)}"></div>
+        <span class="lbl">${fmt(l.v)}</span>
+      </div>
+    </div>`).join("");
+  html += `<div class="thscale">
+      <div class="thmark" style="--c:var(--accent-2);left:${uPct.toFixed(1)}%"><span>Umbral ${fmt(REPARTO.umbral)}</span></div>
+      <div class="thmark" style="--c:var(--ink);left:${cPct.toFixed(1)}%;top:14px"><span>Cifra rep. ≈${fmt(REPARTO.cifra)}</span></div>
+    </div>`;
+  html += `<div class="thlegend">
+      <span><i style="background:var(--accent)"></i>Obtuvo curul</span>
+      <span><i style="background:var(--gold)"></i>Superó el umbral, sin curul</span>
+      <span><i style="background:var(--no)"></i>No superó el umbral</span>
+    </div>`;
+  document.getElementById("thviz").innerHTML = html;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll("#thviz .thbar").forEach(b=>b.style.width=b.dataset.w+"%");
+  }));
+}
+
+/* ---------- 05 · KPIs ---------- */
+function renderKpis(){
+  const reparto = PARTIES.filter(p=>p.curules>0 && p.id!=="marcha").map(p=>({n:p.nombre, c:Math.round(p.votosLista/p.curules)}));
+  const barata = reparto.reduce((a,b)=>b.c<a.c?b:a);
+  const cara = reparto.reduce((a,b)=>b.c>a.c?b:a);
+  const kpis = [
+    {k:"Cifra repartidora", v:"≈ "+fmt(REPARTO.cifra), d:"definió la última curul"},
+    {k:"Curul más barata", v:fmt(barata.c), d:barata.n+" · votos/curul"},
+    {k:"Curul más cara", v:fmt(cara.c), d:cara.n+" · votos/curul"},
+    {k:"Votos sin representación", v:fmt(REPARTO.sinRepresentacion), d:"14,3% — electorado disponible"}
+  ];
+  document.getElementById("kpis").innerHTML = kpis.map(x=>`
+    <div class="kpi"><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
+}
+
+/* ---------- 05 · Cantera de talento ---------- */
+let tSort = "votos", tShowAll = false;
+function renderTalent(){
+  let pool = todosCandidatos().filter(c=>!c.e && c.v!=null).map(c=>({...c, beat:superaElectos(c.v), trac:Math.round(c.v/TOP_VOTO*100)}));
+  if(tSort==="beat") pool.sort((a,b)=> b.beat-a.beat || b.v-a.v);
+  else pool.sort((a,b)=> b.v-a.v);
+  const shown = tShowAll ? pool : pool.slice(0,15);
+  document.getElementById("topN").textContent = shown.length;
+  document.getElementById("moreBtn").textContent = tShowAll ? "ver menos" : "ver más";
+  document.getElementById("talentRows").innerHTML = shown.map((c,i)=>{
+    const cls = c.beat>=5?"hot":c.beat>=1?"warm":"cool";
+    const txt = c.beat>0?`Superó a ${c.beat} electos`:"—";
+    return `<div class="trow">
+      <div class="rk">${i+1}</div>
+      <div class="tn">${c.n}</div>
+      <div class="tp"><span class="sw" style="background:${c.color}"></span>${c.partido}</div>
+      <div class="tv">${fmt(c.v)}</div>
+      <div class="trac"><span style="width:${c.trac}%"></span></div>
+      <div class="beat ${cls}">${txt}</div>
+    </div>`;
+  }).join("");
+}
+document.querySelectorAll(".tsort button[data-sort]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    tSort=b.dataset.sort;
+    document.querySelectorAll(".tsort button[data-sort]").forEach(x=>x.classList.toggle("on",x===b));
+    renderTalent();
+  });
+});
+document.getElementById("moreBtn").addEventListener("click",()=>{tShowAll=!tShowAll;renderTalent();});
+
+/* ---------- 05 · Costo por curul ---------- */
+function renderCosto(){
+  const data = PARTIES.filter(p=>p.curules>0 && p.id!=="marcha").map(p=>({n:p.nombre,c:Math.round(p.votosLista/p.curules),color:p.color})).sort((a,b)=>b.c-a.c);
+  const max = data[0].c;
+  document.getElementById("costo").innerHTML = data.map(d=>`
+    <div class="crow2">
+      <div class="nm">${d.n}</div>
+      <div class="ctrack"><div class="cfill" style="width:0;background:${d.color}" data-w="${(d.c/max*100).toFixed(1)}"></div></div>
+      <div class="vv">${fmt(d.c)}</div>
+    </div>`).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll("#costo .cfill").forEach(f=>f.style.width=f.dataset.w+"%");
+  }));
+}
+
+/* ---------- 05 · Voto preferente vs arrastre ---------- */
+function renderArrastre(){
+  const data = PARTIES.filter(p=>p.curules>0).map(p=>{
+    const pref = p.votosLista - p.soloLista;
+    return {n:p.nombre, pref, lst:p.soloLista, share:Math.round(pref/p.votosLista*100)};
+  }).sort((a,b)=>b.share-a.share);
+  document.getElementById("arrastre").innerHTML = data.map(d=>`
+    <div class="arr-row">
+      <div class="top"><b>${d.n}</b><span>${d.share}% preferente</span></div>
+      <div class="arr-bar">
+        <div class="pref" style="width:${d.share}%"></div>
+        <div class="lst" style="width:${100-d.share}%"></div>
+      </div>
+    </div>`).join("");
+}
+
+renderStats();
+renderHemi();
+renderBars();
+renderGroups();
+renderFormulaCards();
+renderThviz();
+renderKpis();
+renderTalent();
+renderCosto();
+renderArrastre();
+</script>
+</body>
+</html>
